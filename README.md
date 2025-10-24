@@ -66,7 +66,8 @@ User Query → Query Processor → Multi-Source Data Fetcher → Data Normalizer
 ## 🛠️ Installation & Setup
 
 ### Prerequisites
-- Python 3.11+
+- **Python 3.11 or 3.12** (recommended for best compatibility)
+- Python 3.13 (may require additional setup - see troubleshooting)
 - Google Gemini API key
 
 ### Quick Start
@@ -94,7 +95,32 @@ python -m venv .venv
 source .venv/bin/activate  # macOS/Linux
 
 # Install requirements
-pip install streamlit pandas openpyxl python-dotenv langchain-google-genai
+pip install -r requirements.txt
+
+# If you encounter Python 3.13 compatibility issues:
+pip install -r requirements-stable.txt
+```
+
+### 🔧 Troubleshooting Python 3.13 Issues
+If you encounter pandas compilation errors on Python 3.13:
+
+**Option 1: Use Python 3.12 (Recommended)**
+```bash
+# Install Python 3.12 and create new environment
+python3.12 -m venv .venv312
+.venv312\Scripts\activate
+pip install -r requirements.txt
+```
+
+**Option 2: Use stable requirements**
+```bash
+pip install -r requirements-stable.txt
+```
+
+**Option 3: Install pre-release pandas**
+```bash
+pip install --pre pandas
+pip install -r requirements.txt
 ```
 
 ## 📁 Project Structure
